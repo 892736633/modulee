@@ -1,4 +1,4 @@
-import { useSpring } from "framer-motion";
+import { animate, useMotionValue, useSpring } from "framer-motion";
 import { useEffect, useState } from "react";
 import useInterval from "./use-interval";
 
@@ -7,7 +7,12 @@ export default function useProgress() {
     "initial" | "in-progress" | "completing" | "complete"
   >("initial");
 
-  let progress = useSpring(0, { bounce: 0, duration: 350 });
+  let progress = useSpring(0, {
+    damping: 25,
+    mass: 0.5,
+    stiffness: 300,
+    restDelta: 0.1,
+  });
 
   useInterval(
     () => {
@@ -26,7 +31,8 @@ export default function useProgress() {
         diff = rand(1, 5);
       }
 
-      progress.set(Math.min(progress.get() + diff, 99));
+      let newProgress = Math.min(progress.get() + diff, 99);
+      progress.set(newProgress);
     },
     state === "in-progress" ? 750 : null
   );
