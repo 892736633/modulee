@@ -8,10 +8,10 @@ export default function Messenger() {
   return (
     <Suspense>
       <div className="fixed bottom-0 right-3 w-60 rounded-t-xl shadow-md pb-2 shadow-black/75 bg-gray-700">
-        <p className="font-semibold mt-2 px-4 text-gray-200 text-lg">
+        <p className="font-semibold border-b border-gray-600 py-2 px-4 text-lg">
           Messages
         </p>
-        <div className="mt-2">
+        <div className="mt-3">
           {[
             { name: "Sam", id: "sam" },
             { name: "Ryan", id: "ryan" },
